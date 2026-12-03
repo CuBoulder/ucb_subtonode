@@ -36,6 +36,11 @@
   margin-bottom: 0;
 }
 
+.ucb-bulletin .bulletin-read-more {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
 .ucb-bulletin .bulletin-footer {
   clear: both;
   background: #f7f7f7;

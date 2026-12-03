@@ -9,13 +9,14 @@ use Drupal\Core\Cache\Cache;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+use Drupal\ucb_subtonode\BulletinExcerptBuilder;
 use Drupal\user\UserInterface;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
-use Drupal\node\NodeInterface;
 use Drupal\views\Entity\View;
 use Drupal\views\ViewEntityInterface;
 use Drupal\views\ViewExecutable;
@@ -121,6 +122,15 @@ function ucb_subtonode_preprocess_node(array &$variables): void {
 
   $route_name = \Drupal::routeMatch()->getRouteName() ?? '';
   $variables['title_links_to_node'] = ucb_subtonode_bulletin_title_links_to_node($node, $route_name);
+  $variables['bulletin_body_trimmed'] = FALSE;
+
+  // Landing pages link the title and show an excerpt. The full body stays on
+  // the bulletin page, where in-body headings sit under a single h1.
+  if (!empty($variables['title_links_to_node'])) {
+    $excerpt = BulletinExcerptBuilder::build($node);
+    $variables['content']['body'] = $excerpt['content'];
+    $variables['bulletin_body_trimmed'] = $excerpt['trimmed'];
+  }
 
   // Keep listing and canonical node renders in separate cache bins.
   if ($variables['view_mode'] === 'full') {

@@ -43,8 +43,13 @@
               {% endif %}
 
               {% if content.body %}
-                <div class="{{ has_photo ? 'col-12 col-md-8 col-lg-8' : 'col-12' }} bulletin-body">
+                <div class="{{ has_photo ? 'col-12 col-md-8 col-lg-8' : 'col-12' }} bulletin-body{{ title_links_to_node ? ' bulletin-body--excerpt' : '' }}">
                   {{ content.body }}
+                  {% if bulletin_body_trimmed %}
+                    <p class="bulletin-read-more">
+                      <a href="{{ url }}">{{ 'Read more'|t }}<span class="visually-hidden"> {{ 'about @title'|t({'@title': node.title.value}) }}</span></a>
+                    </p>
+                  {% endif %}
                 </div>
               {% endif %}
             </div>
